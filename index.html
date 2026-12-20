@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechCertify — Online Technical Certification Registration Portal</title>
+  <meta name="description" content="Register for industry-recognized technical certifications in Cloud & DevOps, Cybersecurity, AI & Data, and Software Architecture.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="TechCertify Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 3 7l9 5 9-5-9-5Z"/>
+            <path d="m3 12 9 5 9-5"/>
+            <path d="m3 17 9 5 9-5"/>
+          </svg>
+        </span>
+        <span>
+          TechCertify
+          <span class="brand-sub">Certification Portal</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#tracks" class="nav-link">Tracks</a>
+        <a href="#modes" class="nav-link">Exam Modes</a>
+        <a href="#how-it-works" class="nav-link">Process</a>
+        <a href="admin.php" class="nav-link">Admin Viewer</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="register.html" class="btn btn-primary btn-desktop-only">
+          Register Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-dot" aria-hidden="true"></span>
+            2026 Examination Cycle Open — Instant Admit Summary
+          </div>
+          <h1>Validate Your Engineering Mastery with <span>TechCertify</span></h1>
+          <p class="hero-lead">
+            Register online for proctored Associate, Professional, and Expert certifications across Cloud &amp; DevOps, Cybersecurity, AI &amp; Data, and Distributed Architecture. Take exams at 7 Indian test centers or remotely online.
+          </p>
+          <div class="hero-ctas">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              Start Registration
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#tracks" class="btn btn-secondary btn-lg">Explore 8 Certifications</a>
+          </div>
+          <div class="hero-trust">
+            <span class="hero-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Server-verified GST invoicing
+            </span>
+            <span class="hero-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Masked Government ID storage
+            </span>
+            <span class="hero-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Instant TC-2026 Registration ID
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Fee and discount highlights">
+          <div class="hero-card-top">
+            <div class="label">Fee &amp; Discount Highlights</div>
+            <h2>Transparent Pricing + Instant Savings</h2>
+          </div>
+          <div class="hero-card-body">
+            <div class="offer-row">
+              <div>
+                <strong>Multi-Exam Bundle Discount</strong>
+                <span>Register for 2 or more certifications together — applied automatically.</span>
+              </div>
+              <span class="badge badge-green">10% OFF</span>
+            </div>
+            <div class="offer-row">
+              <div>
+                <strong>Promo Code Discount</strong>
+                <span>Save an additional 10% after bundle discount on eligible registrations.</span>
+              </div>
+              <span class="promo-code-pill">TECH10</span>
+            </div>
+            <div class="offer-row">
+              <div>
+                <strong>Early Bird Flat Savings</strong>
+                <span>Get ₹500 flat discount on your exam subtotal before 18% GST.</span>
+              </div>
+              <span class="promo-code-pill">EARLY500</span>
+            </div>
+            <div class="offer-row">
+              <div>
+                <strong>Official Study Kit &amp; Mock Exams</strong>
+                <span>Optional digital handbook, lab exercises, and 2 full practice exams.</span>
+              </div>
+              <span class="badge badge-blue">+₹2,500 / exam</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <div class="container">
+      <section class="stats-strip" aria-label="Portal highlights">
+        <div class="stat-card">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Accredited Certification Tracks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">4</div>
+          <div class="stat-label">Core Engineering Domains</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">7</div>
+          <div class="stat-label">Authorized Test Center Cities</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">10%</div>
+          <div class="stat-label">Auto Multi-Exam Bundle Off</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Certification Tracks -->
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Certification Catalog</span>
+            <h2>Featured Technical Tracks</h2>
+            <p>Select any domain below to filter our Associate, Professional, and Expert examinations. Click register on a card to pre-select it directly.</p>
+          </div>
+          <div class="filter-pills" id="homeFilterPills" role="tablist" aria-label="Filter certifications by domain">
+            <button type="button" class="filter-pill active" data-domain="all">All (8)</button>
+            <button type="button" class="filter-pill" data-domain="Cloud & DevOps">Cloud &amp; DevOps</button>
+            <button type="button" class="filter-pill" data-domain="Cybersecurity">Cybersecurity</button>
+            <button type="button" class="filter-pill" data-domain="AI & Data">AI &amp; Data</button>
+            <button type="button" class="filter-pill" data-domain="Architecture">Architecture</button>
+          </div>
+        </div>
+
+        <div class="cert-showcase-grid" id="homeCertGrid">
+          <!-- Populated dynamically by js/script.js (with static fallback noscript) -->
+          <noscript>
+            <p>Please enable JavaScript to filter tracks, or go directly to <a href="register.html">register.html</a> to view and select all 8 certifications.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Delivery Modes -->
+    <section class="section section-alt" id="modes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Flexible Delivery</span>
+            <h2>Choose Your Examination Mode</h2>
+            <p>Schedule at least 3 days in advance in your preferred time slot (Morning, Midday, Afternoon, or Evening IST) and language (English, Hindi, or Tamil).</p>
+          </div>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
+                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
+                <path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>
+              </svg>
+            </div>
+            <div>
+              <h3>In-Person Test Center</h3>
+              <p style="color:var(--ink-secondary);margin-top:4px;font-size:0.9rem;">Sit your exam in a quiet, invigilated testing lab with pre-configured workstations and backup center allocation.</p>
+            </div>
+            <ul class="mode-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Choose both primary and backup examination centers
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Zero hardware setup worries &amp; reliable power/network
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Special accessibility accommodations supported
+              </li>
+            </ul>
+            <div class="city-tags" aria-label="Authorized center cities">
+              <span class="city-tag">Hosur</span>
+              <span class="city-tag">Bengaluru</span>
+              <span class="city-tag">Chennai</span>
+              <span class="city-tag">Coimbatore</span>
+              <span class="city-tag">Hyderabad</span>
+              <span class="city-tag">Mumbai</span>
+              <span class="city-tag">New Delhi</span>
+            </div>
+          </article>
+
+          <article class="mode-card online">
+            <div class="mode-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8"/><path d="M12 17v4"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Online Proctored Exam</h3>
+              <p style="color:var(--ink-secondary);margin-top:4px;font-size:0.9rem;">Take your certification from home or office with live remote invigilation and a 5-point readiness check.</p>
+            </div>
+            <ul class="mode-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                HD webcam (720p+) and working microphone required
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Stable broadband internet (min 5 Mbps upload/download)
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Supported browser, quiet private workspace &amp; valid photo ID
+              </li>
+            </ul>
+            <div class="city-tags">
+              <span class="city-tag">Morning Slot</span>
+              <span class="city-tag">Midday Slot</span>
+              <span class="city-tag">Afternoon Slot</span>
+              <span class="city-tag">Evening Slot (IST)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Simple 4-Step Flow</span>
+            <h2>How Registration Works</h2>
+            <p>A streamlined, validated workflow backed by server-side PHP 8+ verification and printable GST receipts.</p>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="process-num">1</div>
+            <h3>Enter Profile &amp; Skills</h3>
+            <p>Provide applicant details, mailing address, academic qualification, technical skills, and optional transcript upload (PDF/JPG/PNG).</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">2</div>
+            <h3>Pick Exams &amp; Add-ons</h3>
+            <p>Search and filter 8 certifications by domain or level. Select 2+ exams to unlock an automatic 10% bundle discount.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">3</div>
+            <h3>Schedule &amp; Apply Promo</h3>
+            <p>Choose in-person center or online proctoring, pick a date and IST slot, and apply <code>TECH10</code> or <code>EARLY500</code>.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">4</div>
+            <h3>Instant Admit Summary</h3>
+            <p>PHP recomputes fees &amp; 18% GST, masks your Government ID, generates a <code>TC-2026-XXXXX</code> ID, and opens your printable receipt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to schedule your technical certification?</h2>
+            <p>Complete the 5-step registration form in under 5 minutes. Use the built-in <strong>Fill Sample</strong> button on the registration page for quick testing and evaluation.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="register.html" class="btn btn-white btn-lg">
+              Begin Registration
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="admin.php" class="btn btn-ghost btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.4);">View Submissions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>
+            </svg>
+            TechCertify
+          </div>
+          <p style="font-size:0.86rem;color:#94a3b8;max-width:44ch;">
+            Online Technical Certification Registration Portal built with semantic HTML5, CSS3, ES6+ JavaScript, jQuery 3.7, and PHP 8+. Containerized for Google Cloud Run.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Portal Links</h4>
+          <ul>
+            <li><a href="index.html">Home Overview</a></li>
+            <li><a href="register.html">Online Registration</a></li>
+            <li><a href="admin.php">Admin / Demo Viewer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support &amp; Policy</h4>
+          <ul>
+            <li><span>Helpdesk: support@techcertify.example</span></li>
+            <li><span>Exam Hours: 09:00 – 20:00 IST</span></li>
+            <li><span>GST Rate: 18% (SAC 999293)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 TechCertify Examination Board. All rights reserved.</span>
+        <span>Demo Lab Stack: HTML5 · CSS3 · jQuery 3.7 · PHP 8+ · Apache</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

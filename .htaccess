@@ -1,0 +1,21 @@
+# TechCertify — Apache Security & Hardening Rules
+
+Options -Indexes
+
+# Prevent direct web access to stored JSON data and PHP includes
+<FilesMatch "\.(json|gitkeep)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^data/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# Baseline Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

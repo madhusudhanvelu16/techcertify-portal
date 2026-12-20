@@ -1,0 +1,9 @@
+.git
+.gitignore
+README.md
+data/registrations.json
+uploads/*
+!uploads/.htaccess
+*.log
+.DS_Store
+Thumbs.db

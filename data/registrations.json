@@ -1,0 +1,84 @@
+[
+    {
+        "registration_id": "TC-2026-18928",
+        "submitted_at": "2026-12-20 11:26:26 IST",
+        "applicant": {
+            "full_name": "Priya Narayanan",
+            "email": "priya.narayanan@example.com",
+            "mobile": "+91 9840123456",
+            "dob": "1999-05-14",
+            "gov_id_type": "Aadhaar",
+            "gov_id_masked": "••••••••9876",
+            "address": {
+                "street": "42 Anna Salai, Teynampet",
+                "city": "Chennai",
+                "state": "Tamil Nadu",
+                "pin_code": "600018",
+                "country": "India"
+            },
+            "emergency_name": "Karthik Narayanan",
+            "emergency_phone": "+91 98401 99887"
+        },
+        "qualification": {
+            "highest": "B.E. \/ B.Tech",
+            "specialization": "Computer Science & Engineering",
+            "institution": "College of Engineering, Guindy",
+            "grad_year": 2021,
+            "current_status": "Employed",
+            "experience_years": "2-4",
+            "organization": "CloudScale Systems — DevOps Engineer",
+            "skills": [
+                "AWS",
+                "Docker",
+                "Kubernetes",
+                "Linux",
+                "Terraform",
+                "Python"
+            ],
+            "transcript": null
+        },
+        "exam": {
+            "mode": "in-person",
+            "primary_center": "Bengaluru",
+            "backup_center": "Hosur",
+            "sys_checks_confirmed": 0,
+            "date": "2027-01-03",
+            "slot": "Morning (09:00 AM - 11:30 AM IST)",
+            "language": "English",
+            "accommodations": false,
+            "accommodation_notes": ""
+        },
+        "fees": {
+            "items": [
+                {
+                    "id": "cloud-solutions-assoc",
+                    "code": "TC-CLD-101",
+                    "title": "Cloud Solutions Architect – Associate",
+                    "domain": "Cloud & DevOps",
+                    "level": "Associate",
+                    "fee": 12500,
+                    "duration": "120 mins"
+                },
+                {
+                    "id": "k8s-devops-pro",
+                    "code": "TC-CLD-204",
+                    "title": "Kubernetes & DevOps Engineer – Professional",
+                    "domain": "Cloud & DevOps",
+                    "level": "Professional",
+                    "fee": 18000,
+                    "duration": "150 mins"
+                }
+            ],
+            "count": 2,
+            "include_study_kit": true,
+            "subtotal": 30500,
+            "study_kit": 5000,
+            "bundle_discount": 3050,
+            "promo_code": "TECH10",
+            "promo_discount": 3245,
+            "taxable": 29205,
+            "gst": 5257,
+            "total": 34462
+        }
+    }
+]

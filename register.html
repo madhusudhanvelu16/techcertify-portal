@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — TechCertify Online Technical Certification Portal</title>
+  <meta name="description" content="Complete your online technical certification registration across 5 guided steps with live fee breakdown and GST calculation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="TechCertify Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>
+          </svg>
+        </span>
+        <span>
+          TechCertify
+          <span class="brand-sub">Certification Portal</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="register.html" class="nav-link active">Register</a>
+        <a href="admin.php" class="nav-link">Admin Viewer</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="fillSampleBtn" class="btn btn-ghost btn-sm" title="Populate realistic demo data for fast testing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+          Fill Sample
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <div>
+        <h1>Online Certification Registration</h1>
+        <p>Complete all 5 sections below. Fees and 18% GST are calculated live and re-verified on the server upon submission.</p>
+      </div>
+      <div class="banner-actions">
+        <button type="button" id="resetFormBtn" class="btn btn-secondary btn-sm">Clear Form</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stepper Bar -->
+  <div class="stepper-wrap" role="navigation" aria-label="Registration steps">
+    <div class="container">
+      <ol class="stepper" id="stepper">
+        <li>
+          <button type="button" class="step-item active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-text">
+              <span class="step-kicker">Step 1</span>
+              <span class="step-label">Applicant</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-text">
+              <span class="step-kicker">Step 2</span>
+              <span class="step-label">Qualification</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-text">
+              <span class="step-kicker">Step 3</span>
+              <span class="step-label">Certifications</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item" data-step="4">
+            <span class="step-num">4</span>
+            <span class="step-text">
+              <span class="step-kicker">Step 4</span>
+              <span class="step-label">Exam Mode</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item" data-step="5">
+            <span class="step-num">5</span>
+            <span class="step-text">
+              <span class="step-kicker">Step 5</span>
+              <span class="step-label">Review</span>
+            </span>
+          </button>
+        </li>
+      </ol>
+      <div class="progress-bar-track" aria-hidden="true">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Form & Sticky Sidebar -->
+  <main class="container">
+    <div class="reg-layout">
+      <form id="registrationForm" action="process.php" method="POST" enctype="multipart/form-data" novalidate>
+        <!-- Global Error Alert -->
+        <div class="alert alert-danger" id="formGlobalAlert" role="alert"></div>
+
+        <div class="form-card">
+          <!-- ==================== STEP 1: APPLICANT DETAILS ==================== -->
+          <section class="form-step active" data-step="1" id="step-1" aria-labelledby="step1-title">
+            <div class="step-header">
+              <div>
+                <h2 id="step1-title">1. Applicant Details</h2>
+                <p>Enter your legal identity exactly as it appears on your government-issued photo ID.</p>
+              </div>
+              <span class="badge badge-blue">Step 1 of 5</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="full_name">Full Legal Name <span class="req">*</span></label>
+                <input type="text" id="full_name" name="full_name" class="input" placeholder="e.g., Arjun Karthik Subramanian" required maxlength="100" autocomplete="name">
+                <span class="field-error" id="err-full_name"></span>
+              </div>
+
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" class="input" placeholder="arjun.karthik@example.com" required maxlength="120" autocomplete="email">
+                <span class="field-hint">Admit summary and receipt will be tied to this email.</span>
+                <span class="field-error" id="err-email"></span>
+              </div>
+
+              <div class="field">
+                <label for="mobile">Mobile Number <span class="req">*</span></label>
+                <div class="input-group">
+                  <span class="input-prefix">+91</span>
+                  <input type="tel" id="mobile" name="mobile" class="input" placeholder="9876543210" required maxlength="15" inputmode="numeric" autocomplete="tel-national">
+                </div>
+                <span class="field-hint">Enter a 10-digit Indian mobile number (default +91).</span>
+                <span class="field-error" id="err-mobile"></span>
+              </div>
+
+              <div class="field">
+                <label for="dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="dob" name="dob" class="input" required autocomplete="bday">
+                <span class="field-error" id="err-dob"></span>
+              </div>
+
+              <div class="field">
+                <label for="gov_id_type">Government ID Type <span class="req">*</span></label>
+                <select id="gov_id_type" name="gov_id_type" class="select" required>
+                  <option value="">-- Select ID Type --</option>
+                  <option value="Aadhaar">Aadhaar</option>
+                  <option value="Passport">Passport</option>
+                  <option value="PAN Card">PAN Card</option>
+                  <option value="Driver's License">Driver's License</option>
+                </select>
+                <span class="field-error" id="err-gov_id_type"></span>
+              </div>
+
+              <div class="field span-2">
+                <label for="gov_id_number">Government ID Number <span class="req">*</span></label>
+                <input type="text" id="gov_id_number" name="gov_id_number" class="input mono" placeholder="Select ID type first" required maxlength="24" autocomplete="off">
+                <span class="field-hint" id="govIdHint">For privacy, only the last 4 digits are stored and displayed after submission.</span>
+                <span class="field-error" id="err-gov_id_number"></span>
+              </div>
+            </div>
+
+            <div class="form-subsection">
+              <h3 class="subsection-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mailing Address
+              </h3>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="street">Street Address <span class="req">*</span></label>
+                  <input type="text" id="street" name="street" class="input" placeholder="Flat/Door No., Building, Street Name" required maxlength="180" autocomplete="street-address">
+                  <span class="field-error" id="err-street"></span>
+                </div>
+
+                <div class="field">
+                  <label for="city">City <span class="req">*</span></label>
+                  <input type="text" id="city" name="city" class="input" placeholder="e.g., Hosur" required maxlength="80" autocomplete="address-level2">
+                  <span class="field-error" id="err-city"></span>
+                </div>
+
+                <div class="field">
+                  <label for="state">State / Province <span class="req">*</span></label>
+                  <input type="text" id="state" name="state" class="input" placeholder="e.g., Tamil Nadu" required maxlength="80" autocomplete="address-level1">
+                  <span class="field-error" id="err-state"></span>
+                </div>
+
+                <div class="field">
+                  <label for="pin_code">PIN / Postal Code <span class="req">*</span></label>
+                  <input type="text" id="pin_code" name="pin_code" class="input mono" placeholder="e.g., 635109" required maxlength="10" autocomplete="postal-code">
+                  <span class="field-error" id="err-pin_code"></span>
+                </div>
+
+                <div class="field">
+                  <label for="country">Country <span class="req">*</span></label>
+                  <select id="country" name="country" class="select" required autocomplete="country-name">
+                    <option value="India" selected>India</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="United Arab Emirates">United Arab Emirates</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="field-error" id="err-country"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-subsection">
+              <h3 class="subsection-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Emergency Contact <span class="opt">(Optional)</span>
+              </h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="emergency_name">Contact Name</label>
+                  <input type="text" id="emergency_name" name="emergency_name" class="input" placeholder="Parent / Spouse / Guardian" maxlength="100">
+                  <span class="field-error" id="err-emergency_name"></span>
+                </div>
+                <div class="field">
+                  <label for="emergency_phone">Contact Phone</label>
+                  <input type="tel" id="emergency_phone" name="emergency_phone" class="input" placeholder="+91 98765 00000" maxlength="16">
+                  <span class="field-error" id="err-emergency_phone"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== STEP 2: QUALIFICATION & EXPERIENCE ==================== -->
+          <section class="form-step" data-step="2" id="step-2" aria-labelledby="step2-title">
+            <div class="step-header">
+              <div>
+                <h2 id="step2-title">2. Qualification &amp; Experience</h2>
+                <p>Share your academic background, current role, technical skills, and optional supporting transcript.</p>
+              </div>
+              <span class="badge badge-blue">Step 2 of 5</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="qualification">Highest Qualification <span class="req">*</span></label>
+                <select id="qualification" name="qualification" class="select" required>
+                  <option value="">-- Select Qualification --</option>
+                  <option value="B.E. / B.Tech">B.E. / B.Tech</option>
+                  <option value="M.E. / M.Tech">M.E. / M.Tech</option>
+                  <option value="B.Sc / BCA">B.Sc / BCA</option>
+                  <option value="M.Sc / MCA">M.Sc / MCA</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Ph.D.">Ph.D.</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="err-qualification"></span>
+              </div>
+
+              <div class="field">
+                <label for="specialization">Specialization / Major <span class="req">*</span></label>
+                <input type="text" id="specialization" name="specialization" class="input" placeholder="e.g., Computer Science & Engineering" required maxlength="100">
+                <span class="field-error" id="err-specialization"></span>
+              </div>
+
+              <div class="field">
+                <label for="institution">University / Institution <span class="req">*</span></label>
+                <input type="text" id="institution" name="institution" class="input" placeholder="e.g., Anna University" required maxlength="140">
+                <span class="field-error" id="err-institution"></span>
+              </div>
+
+              <div class="field">
+                <label for="grad_year">Graduation Year <span class="req">*</span></label>
+                <input type="number" id="grad_year" name="grad_year" class="input tabular" placeholder="e.g., 2025" min="1970" max="2032" required>
+                <span class="field-error" id="err-grad_year"></span>
+              </div>
+
+              <div class="field">
+                <label for="current_status">Current Status <span class="req">*</span></label>
+                <select id="current_status" name="current_status" class="select" required>
+                  <option value="">-- Select Status --</option>
+                  <option value="Student">Student</option>
+                  <option value="Employed">Employed</option>
+                  <option value="Freelancer">Freelancer</option>
+                  <option value="Between Roles">Between Roles</option>
+                </select>
+                <span class="field-error" id="err-current_status"></span>
+              </div>
+
+              <div class="field">
+                <label for="experience_years">Years of Experience <span class="req">*</span></label>
+                <select id="experience_years" name="experience_years" class="select" required>
+                  <option value="">-- Select Experience --</option>
+                  <option value="0-1">0–1 years</option>
+                  <option value="2-4">2–4 years</option>
+                  <option value="5-7">5–7 years</option>
+                  <option value="8+">8+ years</option>
+                </select>
+                <span class="field-error" id="err-experience_years"></span>
+              </div>
+
+              <div class="field span-2">
+                <label for="organization">Organization / Role <span class="opt">(Optional)</span></label>
+                <input type="text" id="organization" name="organization" class="input" placeholder="e.g., Infosys — Senior Cloud Engineer" maxlength="140">
+                <span class="field-error" id="err-organization"></span>
+              </div>
+            </div>
+
+            <div class="form-subsection">
+              <h3 class="subsection-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                Technical Skills <span class="opt">(Select at least 1 recommended)</span>
+              </h3>
+              <div class="chip-pool" id="skillChipPool" role="group" aria-label="Technical skill tags">
+                <button type="button" class="skill-chip" data-skill="AWS">AWS</button>
+                <button type="button" class="skill-chip" data-skill="Google Cloud">Google Cloud</button>
+                <button type="button" class="skill-chip" data-skill="Docker">Docker</button>
+                <button type="button" class="skill-chip" data-skill="Kubernetes">Kubernetes</button>
+                <button type="button" class="skill-chip" data-skill="Linux">Linux</button>
+                <button type="button" class="skill-chip" data-skill="Python">Python</button>
+                <button type="button" class="skill-chip" data-skill="PHP">PHP</button>
+                <button type="button" class="skill-chip" data-skill="SQL">SQL</button>
+                <button type="button" class="skill-chip" data-skill="Terraform">Terraform</button>
+                <button type="button" class="skill-chip" data-skill="CI/CD">CI/CD</button>
+                <button type="button" class="skill-chip" data-skill="Cybersecurity">Cybersecurity</button>
+                <button type="button" class="skill-chip" data-skill="Machine Learning">Machine Learning</button>
+                <button type="button" class="skill-chip" data-skill="GenAI / LLMs">GenAI / LLMs</button>
+                <button type="button" class="skill-chip" data-skill="Microservices">Microservices</button>
+              </div>
+              <div class="custom-skill-row">
+                <input type="text" id="customSkillInput" class="input" placeholder="Add a custom skill (e.g., Rust, Ansible, SIEM)..." maxlength="40">
+                <button type="button" id="addCustomSkillBtn" class="btn btn-secondary">Add Skill</button>
+              </div>
+              <input type="hidden" id="skillsHidden" name="skills" value="">
+              <p class="field-hint" style="margin-top:8px;">Selected skills: <strong id="selectedSkillsCount">0</strong></p>
+            </div>
+
+            <div class="form-subsection">
+              <h3 class="subsection-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Degree Certificate / Transcript <span class="opt">(Optional — PDF, JPG, PNG, max 5 MB)</span>
+              </h3>
+              <div class="dropzone" id="uploadDropzone">
+                <input type="file" id="transcript" name="transcript" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="dropzone-title">Click to upload or drag &amp; drop your file</div>
+                <div class="dropzone-sub">Accepted formats: PDF, JPG, JPEG, PNG &bull; Maximum size: 5 MB</div>
+              </div>
+              <div class="file-preview" id="filePreview">
+                <div class="file-preview-info">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <div>
+                    <strong id="filePreviewName">document.pdf</strong>
+                    <span id="filePreviewSize">0 KB</span>
+                  </div>
+                </div>
+                <button type="button" id="removeFileBtn" class="btn btn-secondary btn-sm">Remove</button>
+              </div>
+              <span class="field-error" id="err-transcript" style="margin-top:6px;"></span>
+            </div>
+          </section>
+
+          <!-- ==================== STEP 3: CERTIFICATION SELECTION ==================== -->
+          <section class="form-step" data-step="3" id="step-3" aria-labelledby="step3-title">
+            <div class="step-header">
+              <div>
+                <h2 id="step3-title">3. Certification Selection</h2>
+                <p>Choose one or more certifications. Selecting 2+ exams unlocks an automatic 10% bundle discount.</p>
+              </div>
+              <span class="badge badge-blue">Step 3 of 5</span>
+            </div>
+
+            <div class="bundle-banner" id="bundleBanner">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span id="bundleBannerText">Select 2 or more certifications to automatically save 10% on exam fees!</span>
+            </div>
+
+            <div class="catalog-toolbar">
+              <div class="field">
+                <label for="certSearch" class="sr-only">Search certifications</label>
+                <input type="search" id="certSearch" class="input" placeholder="Search exam title, code, or topic...">
+              </div>
+              <div class="field">
+                <label for="domainFilter" class="sr-only">Filter by domain</label>
+                <select id="domainFilter" class="select">
+                  <option value="all">All Domains</option>
+                  <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                  <option value="AI & Data">AI &amp; Data</option>
+                  <option value="Architecture">Architecture</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="levelFilter" class="sr-only">Filter by level</label>
+                <select id="levelFilter" class="select">
+                  <option value="all">All Levels</option>
+                  <option value="Associate">Associate</option>
+                  <option value="Professional">Professional</option>
+                  <option value="Expert">Expert</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="catalog-meta-bar">
+              <span>Showing <strong id="catalogShowingCount">8</strong> of 8 certifications</span>
+              <span>Selected: <strong id="catalogSelectedCount">0</strong> exam(s)</span>
+            </div>
+
+            <div class="cert-grid" id="certCatalogGrid">
+              <!-- Populated by js/script.js -->
+            </div>
+            <span class="field-error" id="err-certifications" style="margin-top:10px;"></span>
+
+            <!-- Official Study Kit Add-on -->
+            <label class="addon-card" id="studyKitCard" for="include_study_kit">
+              <div class="addon-card-left">
+                <input type="checkbox" id="include_study_kit" name="include_study_kit" value="1">
+                <div>
+                  <strong>Official Study Kit &amp; Mock Exams</strong>
+                  <span>Includes digital exam blueprint guide, hands-on sandbox labs, and 2 timed practice assessments for every selected certification.</span>
+                </div>
+              </div>
+              <div class="addon-price">
+                +₹2,500
+                <small>per selected exam</small>
+              </div>
+            </label>
+          </section>
+
+          <!-- ==================== STEP 4: EXAMINATION PREFERENCES ==================== -->
+          <section class="form-step" data-step="4" id="step-4" aria-labelledby="step4-title">
+            <div class="step-header">
+              <div>
+                <h2 id="step4-title">4. Examination Preferences</h2>
+                <p>Select delivery mode, preferred schedule (minimum 3 days from today), language, and promo code.</p>
+              </div>
+              <span class="badge badge-blue">Step 4 of 5</span>
+            </div>
+
+            <div class="mode-toggle-grid" role="radiogroup" aria-label="Examination delivery mode">
+              <label class="mode-radio-card selected" data-mode="in-person">
+                <input type="radio" name="exam_mode" value="in-person" checked>
+                <div>
+                  <strong>In-Person Test Center</strong>
+                  <span>Take your exam at an authorized TechCertify center in 7 Indian cities.</span>
+                </div>
+              </label>
+              <label class="mode-radio-card" data-mode="online">
+                <input type="radio" name="exam_mode" value="online">
+                <div>
+                  <strong>Online Proctored</strong>
+                  <span>Remote invigilated exam from home with system readiness check.</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- In-Person Panel -->
+            <div class="mode-panel" id="inPersonPanel">
+              <h3 class="subsection-title" style="margin-bottom:12px;">Test Center Selection</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="primary_center">Primary Test Center <span class="req">*</span></label>
+                  <select id="primary_center" name="primary_center" class="select">
+                    <option value="">-- Select Primary City --</option>
+                    <option value="Hosur">Hosur</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="New Delhi">New Delhi</option>
+                  </select>
+                  <span class="field-error" id="err-primary_center"></span>
+                </div>
+                <div class="field">
+                  <label for="backup_center">Backup Test Center <span class="req">*</span></label>
+                  <select id="backup_center" name="backup_center" class="select">
+                    <option value="">-- Select Backup City --</option>
+                    <option value="Hosur">Hosur</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="New Delhi">New Delhi</option>
+                  </select>
+                  <span class="field-error" id="err-backup_center"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Online Proctored Panel -->
+            <div class="mode-panel" id="onlinePanel" style="display:none;">
+              <h3 class="subsection-title" style="margin-bottom:4px;">System Readiness Checklist <span class="req">*</span></h3>
+              <p class="field-hint">Confirm all 5 requirements before booking an online proctored examination.</p>
+              <div class="checklist-grid">
+                <label class="check-row">
+                  <input type="checkbox" class="sys-check" name="sys_checks[]" value="webcam">
+                  <span>Working HD webcam (720p or higher) for continuous video proctoring.</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" class="sys-check" name="sys_checks[]" value="microphone">
+                  <span>Functional microphone and speakers (no headphones allowed during exam).</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" class="sys-check" name="sys_checks[]" value="internet">
+                  <span>Stable broadband connection (minimum 5 Mbps download &amp; upload).</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" class="sys-check" name="sys_checks[]" value="browser">
+                  <span>Updated Chrome / Edge / Firefox browser on Windows 10+, macOS, or Linux.</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" class="sys-check" name="sys_checks[]" value="environment">
+                  <span>Quiet, well-lit, private room with a clear desk and valid physical photo ID.</span>
+                </label>
+              </div>
+              <span class="field-error" id="err-sys_checks" style="margin-top:8px;"></span>
+            </div>
+
+            <!-- Schedule & Language -->
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="exam_date">Preferred Exam Date <span class="req">*</span></label>
+                <input type="date" id="exam_date" name="exam_date" class="input" required>
+                <span class="field-hint">Minimum 3 days ahead.</span>
+                <span class="field-error" id="err-exam_date"></span>
+              </div>
+              <div class="field">
+                <label for="exam_slot">Time Slot (IST) <span class="req">*</span></label>
+                <select id="exam_slot" name="exam_slot" class="select" required>
+                  <option value="">-- Select Slot --</option>
+                  <option value="Morning (09:00 AM - 11:30 AM IST)">Morning (09:00 – 11:30)</option>
+                  <option value="Midday (12:00 PM - 02:30 PM IST)">Midday (12:00 – 14:30)</option>
+                  <option value="Afternoon (03:00 PM - 05:30 PM IST)">Afternoon (15:00 – 17:30)</option>
+                  <option value="Evening (06:00 PM - 08:30 PM IST)">Evening (18:00 – 20:30)</option>
+                </select>
+                <span class="field-error" id="err-exam_slot"></span>
+              </div>
+              <div class="field">
+                <label for="exam_language">Exam Language <span class="req">*</span></label>
+                <select id="exam_language" name="exam_language" class="select" required>
+                  <option value="English" selected>English</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Tamil">Tamil</option>
+                </select>
+                <span class="field-error" id="err-exam_language"></span>
+              </div>
+            </div>
+
+            <div class="form-subsection">
+              <h3 class="subsection-title">Special Accommodations <span class="opt">(Optional)</span></h3>
+              <label class="check-row" style="margin-bottom:12px;">
+                <input type="checkbox" id="accommodations" name="accommodations" value="1">
+                <span>I require special testing accommodations (e.g., extra time, screen reader, wheelchair access).</span>
+              </label>
+              <div class="field" id="accommodationNotesWrap" style="display:none;">
+                <label for="accommodation_notes">Accommodation Details</label>
+                <textarea id="accommodation_notes" name="accommodation_notes" class="textarea" placeholder="Please describe the assistance or accessibility support needed..." maxlength="500"></textarea>
+                <span class="field-error" id="err-accommodation_notes"></span>
+              </div>
+            </div>
+
+            <div class="form-subsection">
+              <h3 class="subsection-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                Promo Code <span class="opt">(Optional)</span>
+              </h3>
+              <div class="promo-box">
+                <input type="text" id="promo_code" name="promo_code" class="input mono" placeholder="Enter TECH10 or EARLY500" maxlength="20" style="text-transform:uppercase;">
+                <button type="button" id="applyPromoBtn" class="btn btn-secondary">Apply Code</button>
+                <button type="button" id="clearPromoBtn" class="btn btn-ghost" style="display:none;">Remove</button>
+              </div>
+              <div class="promo-status" id="promoStatus"></div>
+              <div class="promo-hints">
+                <span class="field-hint" style="align-self:center;">Available codes:</span>
+                <button type="button" class="promo-chip-btn" data-promo="TECH10">TECH10 (10% off)</button>
+                <button type="button" class="promo-chip-btn" data-promo="EARLY500">EARLY500 (₹500 off)</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== STEP 5: REVIEW & DECLARATION ==================== -->
+          <section class="form-step" data-step="5" id="step-5" aria-labelledby="step5-title">
+            <div class="step-header">
+              <div>
+                <h2 id="step5-title">5. Review &amp; Declaration</h2>
+                <p>Verify all information carefully before submitting. Use Edit on any section to make changes.</p>
+              </div>
+              <span class="badge badge-green">Final Step</span>
+            </div>
+
+            <div id="reviewContent">
+              <!-- Dynamically rendered by js/script.js -->
+            </div>
+
+            <div class="review-section">
+              <div class="review-section-head">
+                <h3>Itemized Fee Breakdown (Estimated)</h3>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto-step="3">Edit Exams</button>
+              </div>
+              <div style="padding:14px 16px;" id="reviewFeeBreakdown">
+                <!-- Dynamically rendered by js/script.js -->
+              </div>
+            </div>
+
+            <div class="declaration-box">
+              <label for="declaration">
+                <input type="checkbox" id="declaration" name="declaration" value="1" required>
+                <span>
+                  I hereby declare that all information provided in this registration is true, accurate, and complete to the best of my knowledge. I agree to abide by the <strong>TechCertify Examination Code of Conduct</strong> and understand that final fees and 18% GST are verified server-side.
+                </span>
+              </label>
+              <span class="field-error" id="err-declaration" style="margin-top:8px;margin-left:30px;"></span>
+            </div>
+          </section>
+
+          <!-- Step Navigation Footer -->
+          <div class="step-nav">
+            <button type="button" id="prevStepBtn" class="btn btn-secondary" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              Previous
+            </button>
+
+            <div class="submit-status" id="submitStatus">
+              <span class="spinner" aria-hidden="true"></span>
+              Submitting &amp; verifying on server...
+            </div>
+
+            <div style="display:flex;gap:10px;">
+              <button type="button" id="nextStepBtn" class="btn btn-primary">
+                Next Step
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button type="submit" id="submitBtn" class="btn btn-success btn-lg" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Submit Registration
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Sticky Registration Summary & Fee Breakdown Sidebar -->
+      <aside class="summary-sidebar" aria-label="Live registration summary and fee breakdown">
+        <div class="summary-head">
+          <h2>Registration Summary</h2>
+          <p>Live fee calculation &amp; GST breakdown</p>
+        </div>
+        <div class="summary-body">
+          <div id="sidebarEmpty" class="summary-empty">
+            No certifications selected yet.<br>Select exams in Step 3 to view fees.
+          </div>
+          <ul class="summary-cert-list" id="sidebarCertList" style="display:none;"></ul>
+
+          <div class="fee-lines">
+            <div class="fee-line">
+              <span>Exam Subtotal</span>
+              <span id="sumSubtotal">₹0</span>
+            </div>
+            <div class="fee-line" id="sumStudyKitRow" style="display:none;">
+              <span>Study Kit (<span id="sumStudyKitQty">0</span> × ₹2,500)</span>
+              <span id="sumStudyKit">₹0</span>
+            </div>
+            <div class="fee-line discount" id="sumBundleRow" style="display:none;">
+              <span>Bundle Discount (10%)</span>
+              <span id="sumBundle">-₹0</span>
+            </div>
+            <div class="fee-line discount" id="sumPromoRow" style="display:none;">
+              <span>Promo (<span id="sumPromoLabel">CODE</span>)</span>
+              <span id="sumPromo">-₹0</span>
+            </div>
+            <div class="fee-line">
+              <span>GST (18%)</span>
+              <span id="sumGst">₹0</span>
+            </div>
+            <div class="fee-line total">
+              <span>Total Payable</span>
+              <span id="sumTotal">₹0</span>
+            </div>
+          </div>
+
+          <div class="summary-meta">
+            <div class="summary-meta-row">
+              <span>Mode</span>
+              <strong id="sumMode">In-Person Test Center</strong>
+            </div>
+            <div class="summary-meta-row">
+              <span>Center / Setup</span>
+              <strong id="sumCenter">Not selected</strong>
+            </div>
+            <div class="summary-meta-row">
+              <span>Exam Date</span>
+              <strong id="sumDate">Not selected</strong>
+            </div>
+            <div class="summary-meta-row">
+              <span>Slot</span>
+              <strong id="sumSlot">Not selected</strong>
+            </div>
+          </div>
+
+          <div class="summary-secure">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Final fee, discounts &amp; GST are independently recomputed by PHP on submission.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border-top:none;">
+        <span>&copy; 2026 TechCertify — Online Technical Certification Registration Portal</span>
+        <span>Demo Lab Stack: HTML5 · CSS3 · jQuery 3.7 · PHP 8+</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
